@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つみつみアイランド 友だち招待</title>
+<meta property="og:title" content="つみつみアイランドに招待されました">
+<meta property="og:description" content="このページから始めてLv7になると、招待した人とあなたに真珠200個">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#fff8ee;--ink:#5c4033;--line:#e8d5bd;--accent:#d9667f;--accentLip:#b9506a;--mint:#5fbf9a}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:32px 16px 56px;text-align:center}
+h1{font-size:24px;margin:8px 0 4px}
+.lead{font-size:16px;margin:0 0 20px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 0 var(--line);padding:20px 16px;margin:16px 0}
+.code{font-size:40px;font-weight:800;letter-spacing:.12em;margin:4px 0 8px;font-family:ui-monospace,Menlo,monospace}
+.btn{display:block;width:100%;box-sizing:border-box;min-height:52px;line-height:52px;border-radius:26px;font-size:17px;font-weight:800;text-decoration:none;margin:10px 0;border:0;cursor:pointer}
+.pink{background:var(--accent);color:#fff;box-shadow:0 5px 0 var(--accentLip)}
+.mint{background:var(--mint);color:#fff;box-shadow:0 5px 0 #3e9a77}
+.plain{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+ol{text-align:left;padding-left:1.4em;margin:8px 0}
+.note{font-size:13px;opacity:.75;margin-top:18px}
+.done{color:var(--mint);font-weight:800;min-height:1.6em}
+img.icon{width:96px;height:96px;border-radius:22px}
+</style>
+</head>
+<body><main>
+<img class="icon" src="icon.png" alt="">
+<h1 id="title">友だちから招待が届きました</h1>
+<p class="lead" id="lead">このコードで始めてLv7になると、あなたと招待した友だちに<b>真珠200個</b>ずつ</p>
+<div class="card">
+  <div id="codeLabel">招待コード</div>
+  <div class="code" id="code">------</div>
+  <button class="btn plain" id="copy">コードをコピー</button>
+  <div class="done" id="copied"></div>
+</div>
+<a class="btn pink" id="open" href="#">アプリで開く</a>
+<a class="btn mint" id="store" href="https://apps.apple.com/jp/app/id6839922642">App Storeで入手（無料）</a>
+<div class="card">
+  <ol id="steps">
+    <li>「コードをコピー」を押す</li>
+    <li>App Storeでつみつみアイランドを入れる</li>
+    <li>歯車メニューの「友だちを招待」で、コードを貼り付けて「決定」</li>
+    <li>Lv7になると、ふたりに真珠200個</li>
+  </ol>
+</div>
+<p class="note" id="note">アプリを入れている人は「アプリで開く」を押すと、コードが入った状態で開きます。コードはLv7になる前に入れてください。基本プレイ無料（アプリ内課金あり）。iCloudにサインインしていると使えます。</p>
+</main>
+<script>
+(function(){
+  var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+  var en=!/^ja/.test((navigator.language||'ja').toLowerCase());
+  var t=function(id,s){var e=document.getElementById(id);if(e)e.innerHTML=s;};
+  if(en){
+    document.documentElement.lang='en';
+    document.title='Stack Island: Invite';
+    t('title','A friend invited you');
+    t('lead','Start with this code and reach Lv7, and you and your friend each get <b>200 pearls</b>');
+    t('codeLabel','Invite code'); t('copy','Copy the code'); t('open','Open the app'); t('store','Get it on the App Store (free)');
+    t('steps','<li>Tap Copy the code</li><li>Get Stack Island on the App Store</li><li>In the gear menu, open Invite friends, paste the code and tap Confirm</li><li>At Lv7 you both get 200 pearls</li>');
+    t('note','If you already have the app, Open the app fills in the code for you. Enter the code before Lv7. Free to play with in-app purchases. Needs iCloud.');
+  }
+  if(c.length===6){
+    t('code',c);
+    document.getElementById('open').href='tsumitsumi://invite?c='+c;
+  }
+  document.getElementById('copy').addEventListener('click',function(){
+    var done=function(){t('copied',en?'Copied':'コピーした');};
+    if(navigator.clipboard){navigator.clipboard.writeText(c).then(done,function(){});}
+    else{var a=document.createElement('textarea');a.value=c;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}
+  });
+})();
+</script>
+</body>
+</html>
